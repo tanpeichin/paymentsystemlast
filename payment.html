@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment | 404WEAR</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-lock"></i>
+                <span>404WEAR | Secure Payment</span>
+            </div>
+            <div class="secure-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>100% Secure Payment</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-container">
+        <div class="payment-grid">
+            <!-- 左侧：订单摘要 -->
+            <div class="order-summary">
+                <div class="section-header">
+                    <h2><i class="fas fa-shopping-bag"></i> Order Summary</h2>
+                </div>
+                
+                <div id="orderItems" class="order-items">
+                    <!-- 商品会通过JS动态加载 -->
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading order details...
+                    </div>
+                </div>
+                
+                <div class="order-totals">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">MYR 0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Shipping</span>
+                        <span id="shipping">MYR 0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax</span>
+                        <span id="tax">MYR 0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Total</span>
+                        <span id="grandTotal">MYR 0.00</span>
+                    </div>
+                </div>
+                
+                <div class="order-info">
+                    <div class="info-item">
+                        <i class="fas fa-store"></i>
+                        <span>Store: <strong id="storeName">404WEAR</strong></span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-receipt"></i>
+                        <span>Order ID: <strong id="orderId">ORD-123456</strong></span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Date: <strong id="orderDate">05 Feb 2026</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：支付表单 -->
+            <div class="payment-form">
+                <div class="section-header">
+                    <h2><i class="fas fa-credit-card"></i> Payment Details</h2>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                    </div>
+                </div>
+
+                <!-- 支付表单 -->
+                <form id="paymentForm">
+                    <!-- 联系信息 -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Contact Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" placeholder="+60 12 345 6789" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 账单地址 -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-map-marker-alt"></i> Billing Address</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" placeholder="John Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address *</label>
+                            <input type="text" id="address" placeholder="123 Street Name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" placeholder="Kuala Lumpur" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="postcode">Postcode *</label>
+                                <input type="text" id="postcode" placeholder="50000" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <select id="country" required>
+                                <option value="">Select Country</option>
+                                <option value="MY" selected>Malaysia</option>
+                                <option value="SG">Singapore</option>
+                                <option value="ID">Indonesia</option>
+                                <option value="TH">Thailand</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 信用卡信息 -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-credit-card"></i> Card Details</h3>
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number *</label>
+                            <div class="card-input">
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date *</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV *</label>
+                                <div class="cvv-input">
+                                    <input type="password" id="cvv" placeholder="123" maxlength="4" required>
+                                    <i class="fas fa-question-circle" title="3 or 4 digit security code"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 条款和按钮 -->
+                    <div class="form-section">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+                        
+                        <div class="payment-buttons">
+                            <button type="submit" class="btn-pay" id="submitBtn">
+                                <i class="fas fa-lock"></i>
+                                <span>Pay Now</span>
+                                <span id="paymentAmount">MYR 0.00</span>
+                            </button>
+                            
+                            <button type="button" class="btn-cancel" id="cancelBtn">
+                                <i class="fas fa-times"></i> Cancel Payment
+                            </button>
+                        </div>
+                        
+                        <div class="security-note">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Your payment is secured with 256-bit SSL encryption</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 支付处理弹窗 -->
+    <div id="paymentProcessing" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="processing-animation">
+                <div class="spinner"></div>
+                <h3>Processing Payment</h3>
+                <p>Please wait while we process your payment...</p>
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="payment.js"></script>
+</body>
+</html>
